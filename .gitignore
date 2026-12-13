@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+coverage.json
+htmlcov/
+# model weights and caches
+pretrained_models/
+*.ckpt
+*.th
+# local audio and outputs
+*.wav
+*.flac
+*.mp3
+out/
+profiles/
+.env

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voicesieve"
+version = "0.1.0"
+description = "Keep only the parts of a recording spoken by one given person (speaker embeddings + per-recording adaptation)."
+readme = "README.en.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "khrtz" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+models = [
+    "torch>=2.1",
+    "speechbrain>=1.0",
+    "silero-vad>=5.1",
+]
+separate = [
+    "torch>=2.1",
+    "demucs>=4.0",
+]
+all = ["voicesieve[models,separate]"]
+dev = ["pytest>=7", "matplotlib>=3.6"]
+
+[project.urls]
+Repository = "https://github.com/khrtz/voicesieve"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voicesieve"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs model weights and torch (deselected by default; run with -m model)"]
+addopts = "-m 'not model'"
