@@ -17,9 +17,6 @@ A Python library that keeps only the parts of a recording spoken by one given pe
 Input: a waveform array (or a file) and samples of the person's voice. Output: a list of segments (start, end, similarity).
 Typical uses: pulling your own turns out of a meeting recording, splitting an interview by speaker, collecting clean utterances of one voice.
 
-> **Do not use other people's voices without permission.** Extracted speech can also be used to clone a voice (to train speech synthesis).
-> Work only with recordings whose speakers agreed, and follow the laws on recording and on use, and the terms of any speech synthesis model you use.
-
 ## What it solves
 
 | Approach | Returns | Problem |
@@ -283,4 +280,4 @@ voicesieve is MIT licensed ([LICENSE](LICENSE)). Dependencies and models (follow
 | Silero VAD (code and weights) | MIT | `[models]` |
 | Demucs | MIT (repository LICENSE; `htdemucs_ft` weights are downloaded from the Demucs distribution) | `[separate]` |
 
-No model weights are included in this repository. Many speech synthesis models used for voice cloning add terms that forbid cloning a person's voice without consent; follow those terms too when you feed extracted speech into such a model.
+No model weights are included in this repository.
